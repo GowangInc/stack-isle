@@ -3,130 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#27b6ca">
-<title>Stack Isle · GowangInc</title>
-<meta name="description" content="A tiny pixel island full of the tools I use to make films, build games, teach and write software. Pick a building to look inside.">
+<meta name="theme-color" content="#17151d">
+<title>Stack Isle · The pop-up studio</title>
+<meta name="description" content="Take a moving tour of my miniature studio. Discover the tools behind the films, software, games and classroom materials I make.">
 <meta property="og:title" content="Stack Isle · GowangInc">
-<meta property="og:description" content="Explore the tools I use to make films, build games, teach and write software in a tiny pixel world.">
-<meta property="og:image" content="https://gowanginc.github.io/stack-isle/preview.png">
+<meta property="og:description" content="A clockwork book opens into a miniature world of code, film and teaching.">
+<meta property="og:image" content="https://gowanginc.github.io/stack-isle/studio-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="stage.webp" as="image">
 <style>
-:root{--ink:#203955;--paper:#fff4d5;--shadow:#ab774a;--gold:#ffbf49;--edge:clamp(14px,2.4vw,38px);font:16px/1.45 system-ui,sans-serif;color:var(--ink)}
-*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#27b6ca}button,input{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #cf3b3b;outline-offset:4px}button:disabled{cursor:default;opacity:.6}button svg{height:20px;width:20px;flex:none;fill:currentColor}
-#ocean,#scene,#pins{position:absolute;inset:0;overflow:hidden}#ocean{touch-action:none;cursor:grab;user-select:none}#ocean:active{cursor:grabbing}canvas{image-rendering:pixelated}#scene{position:absolute;max-width:none;pointer-events:none}#pins{pointer-events:none}.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);background:none;padding:0;border:0;align-items:flex-start;font-size:clamp(12px,1vw,16px);letter-spacing:.01em;touch-action:none}.pin span{display:block;padding:3px 10px 4px;background:var(--paper);border:2px solid;border-radius:7px;box-shadow:0 2px var(--ink);position:relative;transition:translate .13s}.pin span:before,.pin span:after{content:'';position:absolute;left:50%;transform:translateX(-50%);top:100%;border:7px solid transparent;border-top:8px solid var(--ink)}.pin span:before{margin-top:3px}.pin span:after{border-width:5px;border-top:6px solid var(--paper);margin-top:-1px}
-.pin:hover span,.pin:focus-visible span{translate:0 -4px;background:var(--gold)}.pin:hover span:after,.pin:focus-visible span:after{border-top-color:var(--gold)}
-.brand,nav,footer{position:fixed;z-index:1}.brand{left:var(--edge);top:max(var(--edge),env(safe-area-inset-top));pointer-events:none}h1{margin:0;line-height:0}#logo{width:clamp(172px,19vw,320px);height:auto}.brand a{pointer-events:auto;display:inline-block;margin:7px 0 0 4px;font:800 13px/1.2 ui-monospace,monospace;letter-spacing:.08em;color:var(--ink);text-decoration:none}.brand a:hover{text-decoration:underline}.dark .brand a,.dark #hint{color:white}
-nav{right:var(--edge);top:max(var(--edge),env(safe-area-inset-top));display:flex;gap:12px}.key{padding:0 14px;height:45px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:inset 0 -4px #e7c58e,0 3px var(--ink);font-size:15px}.key:not(:disabled):hover{background:#fffbea;translate:0 -1px}.key:not(:disabled):active{translate:0 2px;box-shadow:inset 0 -2px var(--shadow),0 1px var(--ink)}.square{width:45px;padding:0}.action,.action:not(:disabled):hover{background:var(--gold);box-shadow:inset 0 -4px #e18236,0 3px var(--ink)}.action:not(:disabled):hover{background:#ffd978}
-footer{inset:auto var(--edge) max(var(--edge),calc(env(safe-area-inset-bottom) + 10px));display:flex;align-items:center;justify-content:space-between;pointer-events:none}footer>*{pointer-events:auto}footer div{display:flex;gap:8px}#hint{position:absolute;left:50%;transform:translateX(-50%);font-weight:750;font-size:14px;pointer-events:none;white-space:nowrap;margin:0;text-shadow:0 1px #b3ebe544}
-dialog{background:var(--paper);color:var(--ink);padding:0;width:min(460px,calc(100% - 28px));max-height:88dvh;border:3px solid var(--ink);border-radius:16px;box-shadow:0 6px var(--ink);overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0d2b48a8}header,.pager{padding:16px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}header{border-bottom:2px solid;background:#ffda80}header .square{flex:none;width:36px;height:36px;border-radius:8px}header small{font:800 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.035em}#portrait{border:2px solid var(--ink);border-radius:9px;width:74px;height:74px}header div{flex:1}.scroll{overflow:auto;overscroll-behavior:contain;padding:16px 20px;min-height:0}.scroll p{margin:0 0 16px}.scroll h3{font-size:14px;margin:14px 0 6px}.tools{display:flex;flex-wrap:wrap;gap:5px}.tools span{padding:3px 7px;background:#f0e3be;border-radius:5px;font:600 13px/1.35 ui-monospace,monospace}.project{font-weight:750;display:inline-block;color:#154e73;margin:19px 0 4px}.pager{border-top:2px solid;gap:8px}.pager .key{height:40px}.pager span{font:bold 13px ui-monospace,monospace}.pager button:last-child{margin-left:auto}#index input{display:block;border:2px solid;border-radius:7px;width:100%;padding:11px;background:#fffcf1;color:var(--ink)}#searchbox{padding:15px 19px 0}#results{padding-top:10px}#results button{display:flex;white-space:normal;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #cfbf95;background:transparent;width:100%;padding:12px 3px}#results button:hover{background:#ffe39e}#results small{display:block;font-weight:500;margin-top:4px;font-size:14px}#results b{font-size:21px}#results a{color:inherit}.note{font-size:13px;margin-top:20px!important} [hidden]{display:none!important}
-@media(max-width:740px){#hint{top:-44px;font-size:13px}.pin{font-size:11px}.pin span{padding:2px 6px;border-radius:6px}nav{gap:7px}.key{height:42px;font-size:14px;padding:0 11px}.square{width:42px;padding:0}#logo{width:162px}.brand a{font-size:11px}#directory{font-size:0;gap:0;width:42px}header{padding:13px}h2{font-size:21px}.scroll{font-size:15px;padding:14px}.pager{padding:12px}.pager .key{font-size:13px}footer div{gap:6px}}
-@media(max-width:370px){#logo{width:135px}.pin span{padding:1px 4px}.key{height:39px}.square,#directory{width:39px}#portrait{width:55px;height:55px}}
-@media(max-height:520px) and (orientation:landscape){#logo{width:130px}#hint{display:none}.key{height:36px;font-size:13px}.square{width:36px}.pin{font-size:11px}.pin span{padding:1px 5px}nav{gap:6px}.brand a{font-size:10px}#directory{width:36px;gap:0;font-size:0}header,.pager{padding:7px 14px}#portrait{height:46px;width:46px}dialog{max-height:95dvh}}
-body.dark{background:#1b5480}#scene{mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
-#caption{font-size:13px;font-weight:700;margin:4px 0 0 4px}.dark #caption{color:var(--paper)}
-@media(max-width:740px),(max-height:540px){#caption{display:none}}
-@media(max-aspect-ratio:3/5) and (min-height:620px){
-  nav{left:var(--edge)}#directory{margin-left:auto;font-size:14px;width:auto;gap:8px}
-  .brand{top:13%;left:50%;text-align:center;transform:translateX(-50%);white-space:nowrap}
-  .brand h1{display:block}#logo{width:min(65vw,280px)}.brand a{margin:3px auto 0}
-  #caption{display:block;margin:6px 0 0;font-size:15px}#hint{top:-10vh;font-size:15px}
-  .zoomed .brand,.zoomed #hint{display:none}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:dark;--glass:rgba(19,22,28,.88);--gold:#ffd584;--rim:1px solid #ffe2a140;--edge:clamp(14px,2.25vw,36px);font:16px/1.45 system-ui,sans-serif;color:#fff6e2}
+*{box-sizing:border-box}body{background:#181620;margin:0;overflow:hidden}button,input{font:inherit;color:inherit}button,a{touch-action:manipulation}button{border:none;cursor:pointer;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;min-height:40px;min-width:40px;border-radius:22px;font-weight:650;font-size:14px}button:hover{background:#fff1b91c;color:var(--gold)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc75d;outline-offset:3px}button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}a{color:var(--gold)}
+#world,#scene,#shade{position:fixed;inset:0;width:100%;height:100%}#world{background:center/cover url(stage.webp)}#scene{touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#shade{pointer-events:none;background:linear-gradient(#1108196b,transparent 16%,transparent 80%,#0a071769);box-shadow:inset 0 0 7vw #1a0b123d}
+.brand,nav,footer,#tip{position:fixed;z-index:1}.brand,nav{top:max(var(--edge),env(safe-area-inset-top))}.brand{left:var(--edge);text-decoration:none;text-shadow:0 2px 9px #000,0 0 26px #0008;color:#fff5d7}h1{font:italic bold clamp(25px,2.5vw,44px)/1 Georgia,serif;letter-spacing:-.06em;margin:0}.brand small,header small{font-size:10px;letter-spacing:.19em;font-weight:750;text-transform:uppercase}.brand small{display:block;margin-top:6px}
+nav,footer,dialog,#tip{border:var(--rim);background:var(--glass);box-shadow:0 5px 28px #0a071947;backdrop-filter:blur(15px);border-radius:32px}nav,footer{display:flex;align-items:center;padding:4px}nav{right:var(--edge)}#directory{padding:0 14px}footer{bottom:max(var(--edge),calc(12px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);gap:2px;padding:6px}#motion{background:var(--gold);color:#311c11}#motion svg{fill:currentColor;stroke:none}#focus{width:clamp(148px,15vw,225px);flex-direction:column;gap:0;font-family:Georgia,serif;font-size:17px;font-weight:600;line-height:1.25}#focus small{font:650 10px/1.5 system-ui;letter-spacing:.06em;color:var(--gold)}.divider{height:23px;width:1px;background:#ffe4b537;margin:0 4px}#tip{pointer-events:none;font-size:13px;font-weight:650;padding:6px 13px;transform:translate(-50%,-125%);white-space:nowrap}#tip[hidden]{display:none}
+dialog{padding:0;width:min(450px,calc(100% - 26px));max-height:86dvh;border-radius:21px;overflow:hidden;background:#191c24f5}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#090c155c}header,.pager{padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}header{border-bottom:var(--rim)}header button,.pager button{background:#ffffff12}header small{color:var(--gold)}h2{margin:3px 0 0;font:600 25px/1.12 Georgia,serif;letter-spacing:-.035em}header div{flex:1}.scroll{overflow:auto;overscroll-behavior:contain;padding:16px 20px;min-height:0}.scroll p{margin:0 0 16px}.scroll h3{font-size:14px;color:var(--gold);margin:14px 0 6px}.tools{display:flex;flex-wrap:wrap;gap:5px}.tools span{padding:4px 8px;background:#ffffff12;border-radius:6px;font:500 13px/1.35 ui-monospace,monospace}.project{font-weight:650;display:inline-block;margin:19px 0 4px}.pager{border-top:var(--rim);gap:8px}.pager button{padding:0 16px}#next{background:var(--gold);color:#301e1b}#index input{display:block;border:var(--rim);border-radius:10px;width:100%;padding:11px;background:#14161c}#searchbox{padding:15px 19px 0}#results{padding-top:10px}#results button{justify-content:space-between;text-align:left;border-bottom:var(--rim);border-radius:0;width:100%;padding:12px 3px;font-size:16px}#results small{display:block;font-weight:400;margin-top:4px;font-size:13px;color:#d4cebf}#results b{font-size:21px}.note{font-size:13px;margin-top:20px!important}
+@media(min-width:940px){#guide{margin:auto 3vw auto auto}#guide::backdrop{background:linear-gradient(90deg,transparent,#090a1540)}}
+@media(max-width:620px){#zoomIn,#zoomOut,footer .divider{display:none}#focus{width:142px;font-size:15px}#directory{padding:0 10px}#directory span{display:none}.scroll{font-size:15px;padding:14px}.pager{padding:12px}h2{font-size:22px}.brand small{font-size:9px}}
+@media(max-height:480px){header,.pager{padding:7px 14px}h2{font-size:20px}dialog{max-height:96dvh}footer{bottom:8px;padding:3px}nav,.brand{top:9px}.brand small{display:none}}
+#place{white-space:nowrap;font-size:clamp(14px,1.4vw,17px)}
 </style>
 </head>
 <body>
-<main id="ocean" aria-label="Interactive island map">
-  <canvas id="scene" width="1024" height="900" aria-hidden="true"></canvas>
-  <div id="pins"></div>
+<main id="world" aria-label="Three-dimensional pop-up studio">
+  <canvas id="scene" aria-label="Drag to orbit, pinch or scroll to zoom, or use the tour controls below."></canvas>
+  <div id="shade"></div><output id="tip" hidden></output>
 </main>
-<div class="brand"><h1 aria-label="Stack Isle"><canvas id="logo" width="85" height="15" aria-hidden="true"></canvas></h1><a href="https://github.com/GowangInc" target="_blank" rel="noopener">BY @GOWANGINC</a><p id="caption"></p></div>
-<nav aria-label="Island controls">
-  <button class="key square" id="motion"></button><button class="key square" id="time"></button>
-  <button class="key" id="directory" aria-label="Tool index"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M2 1h12v2h2v11h-3v2H3v-2H1V3h1zm2 3v9h9V4zm9 9h3v2h2v2h2v3h-4v-2h-2v-2h-1z"/></svg>Tool index</button>
+<a class="brand" href="https://github.com/GowangInc" target="_blank" rel="noopener"><h1>Stack Isle</h1><small>GowangInc · Studio</small></a>
+<nav aria-label="Studio">
+  <button id="time" aria-label="Switch to night" title="Change lighting"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button>
+  <button id="full" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+  <span class="divider"></span><button id="directory" aria-label="Tool index"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Tool index</span></button>
 </nav>
-<footer>
-  <button class="key action" id="tour"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 1h3v2h6v2h7v10h-7v-2H5v6H2z"/></svg>Take a tour</button>
-  <p id="hint">Pick a building to explore</p>
-  <div><button class="key square" id="minus" aria-label="Zoom out"><svg viewBox="0 0 20 20"><path d="M2 8h16v4H2z"/></svg></button>
-  <button class="key square" id="home" aria-label="Fit the island"><svg viewBox="0 0 20 20"><path d="M1 1h7v3H4v4H1zm11 0h7v7h-3V4h-4zM1 12h3v4h4v3H1zm15 0h3v7h-7v-3h4zM8 8h4v4H8z"/></svg></button>
-  <button class="key square" id="plus" aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M2 8h6V2h4v6h6v4h-6v6H8v-6H2z"/></svg></button></div>
+<footer aria-label="Camera and tour">
+  <button id="motion" aria-label="Pause tour"></button>
+  <button id="back" aria-label="Previous scene" title="Previous scene"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button id="focus" title="Explore these tools"><span id="place">The pop-up studio</span><small id="count">Explore tools</small></button>
+  <button id="forward" aria-label="Next scene" title="Next scene"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <span class="divider"></span><button id="zoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="home" aria-label="View full book" title="View full book"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg></button>
+  <button id="zoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
 </footer>
-<dialog id="guide" aria-labelledby="title"><header><canvas id="portrait" width="76" height="76" aria-hidden="true"></canvas><div><small id="position"></small><h2 id="title"></h2></div><button class="key square" aria-label="Close guide" autofocus>✕</button></header><section class="scroll" id="story" tabindex="0"></section><div class="pager"><button class="key" id="previous">← Back</button><button class="key action" id="next">Next stop →</button></div></dialog>
-<dialog id="index" aria-labelledby="indexTitle"><header><div><small id="total"></small><h2 id="indexTitle">Tool index</h2></div><button class="key square" aria-label="Close index">✕</button></header><div id="searchbox"><input type="search" id="search" aria-label="Search tools and places" placeholder="Search tools or places…" autofocus></div><section class="scroll" id="results" aria-live="polite"></section></dialog>
+<dialog id="guide" aria-labelledby="title"><header><div><small id="position"></small><h2 id="title"></h2></div><button aria-label="Close guide" autofocus>✕</button></header><section class="scroll" id="story" tabindex="0"></section><div class="pager"><button id="previous">← Back</button><button id="next">Next stop →</button></div></dialog>
+<dialog id="index" aria-labelledby="indexTitle"><header><div><small id="total"></small><h2 id="indexTitle">Tool index</h2></div><button aria-label="Close index">✕</button></header><div id="searchbox"><input type="search" id="search" aria-label="Search tools and places" placeholder="Search tools or places…" autofocus></div><section class="scroll" id="results" aria-live="polite"></section></dialog>
 <noscript>Turn on JavaScript to explore Stack Isle.</noscript>
-<script src="island.js?v=2"></script>
+<script src="graphics.js?v=1"></script>
+<script src="island.js?v=5"></script>
 <script>
 const stops=[
-  ['Code','Terminal Square',264,225,53,
+  ['Code','Terminal House',
     'My work often starts in a terminal. I use Oh My Pi to move between code, a browser and a running program, then check what actually changed. Tern Companion puts a terminal on my phone.',
     {'At the prompt':'Oh My Pi (OMP)|OpenCode|Codex|Antigravity|Tern|Herdr|WezTerm|tmux|MCP','Languages & shells':'Python|TypeScript|JavaScript|Go|Rust|Bash|Zsh|PowerShell|Windows Batch','Build & ship':'Git|GitHub|GitHub CLI|Gitleaks|Homebrew|npm|pip|uv|venv|Cargo','Checks':'pytest|Jest|Playwright|Puppeteer|agent-browser'},'tern-companion','Tern Companion'],
-  ['Web','Browser Bay',112,240,46,
+  ['Web','Browser Wharf',
     'Some of my sites are a single page you can open from a folder. Others need a server so a roomful of people can play together. Great Chess adds a bot, a tutorial and multiplayer rooms to a medieval chessboard.',
     {'On the page':'HTML|CSS|SVG|Canvas|React|Next.js|Vite|PWA|WebAssembly|Leaflet|OpenStreetMap','Behind the page':'Bun|Node.js|Express|Flask|FastAPI|Uvicorn|Pydantic|Zod|WebSocket|Socket.IO','Data':'SQLite|better-sqlite3|SQLAlchemy|JSON|YAML|XML|Beautiful Soup','Browsers & hosting':'Chrome|Chromium|Firefox|Safari|GitHub Pages|Cloudflare'},'great-chess','Great Chess'],
-  ['School','Schoolhouse',212,319,54,
+  ['School','Clocktower School',
     'I build classroom tools for both sides of the desk. In PacePaper, a teacher runs a practice exam on the local network and students join in a browser. I also turn reading material into printable sheets and searchable guides.',
     {'Teaching & writing':'ManageBac|Markdown|Microsoft Word|PowerPoint|Excel|LibreOffice|Pandoc','Paper & scans':'WeasyPrint|PyMuPDF|ReportLab|PDF.js|pdf-parse|Tesseract OCR|Mammoth|QR codes','Working with data':'pandas|openpyxl|NumPy|SciPy|mathjs'},'PacePaper','PacePaper'],
-  ['AI Lab','The Observatory',190,148,53,
+  ['AI Lab','The Observatory',
     'I use language models for coding and research, and run image and voice workflows on a GPU. In ClassRoomAI, the teacher designs the space students work in and gives them a code to join.',
     {'Coding & research':'OpenAI API|ChatGPT|Claude|Gemini|Kimi|DeepSeek|GLM|Qwen|OpenRouter|Foxcode|Tavily','Image & video':'ComfyUI|GPT Image|MiniMax','Local models':'PyTorch|CUDA|NVIDIA RTX 3090|Transformers|ModelScope|Hugging Face'},'ClassRoomAI','ClassRoomAI'],
-  ['Network','Signal Point',318,112,77,
+  ['Network','Signal Bridge',
     'My laptop, render workstation and media server have different jobs. I use private connections to reach them, sync files between them and send a finished link back to my phone through WeChat.',
     {'Connections':'Tailscale|OpenSSH|RustDesk|VNC|Clash Verge|mihomo|Caddy|curl','Sync & storage':'Syncthing|Insync|Google Drive|rclone|rsync','Services':'Docker|systemd|launchd|jq','Messaging':'WeChat (Weixin)|iLink|Hermes Agent'},'herdr-weixin-relay','Weixin relay project'],
-  ['Film','The Picture House',454,150,53,
+  ['Film','The Picture House',
     'I make video essays and animations. A shot can start as a 3D scene or a page of animated graphics. I use FFmpeg to assemble the picture and sound, then check the result before it goes on YouTube.',
     {'Sets & animation':'Blender|Cycles|EEVEE|HyperFrames|p5.brush|OBS Studio','Image processing':'Pillow|OpenCV|ImageMagick|WebP','Editing & release':'FFmpeg|ffprobe|H.264|SRT subtitles|YouTube|YouTube Data API|yt-dlp'},'the-long-way-through','The Long Way Through'],
-  ['Workshop','Device Workshop',405,237,51,
+  ['Workshop','Device Workshop',
     'I make software that reaches beyond the browser, from an Android companion to a control panel for the lights on a keyboard. Logibust lets me change individual key colours on Linux.',
     {'Mobile & desktop':'Android|ADB|Java|Gradle|iOS|macOS|Swift|Xcode|Metal|Windows','Linux desktops':'Linux Mint|Ubuntu|Cinnamon|GTK|X11','App shells':'Electron|Tauri|pywebview'},'logibust','Logibust'],
-  ['Arcade','Pocket Arcade',529,246,44,
+  ['Arcade','Pocket Arcade',
     'I build games for touchscreens, laptops and classroom networks. In Hide & Zap, tiny robots hide in a 3D scene. Other experiments have taken me into voxel worlds, game scripting and handheld Linux.',
     {'In the browser':'Three.js|WebGL','Worlds & scripting':'Godot|Luanti|Lua|Luau','On the handheld':'Steam Deck|SteamOS|Proton|Wine|Vulkan'},'hide-and-zap','Hide & Zap'],
-  ['Audio','Radio Wharf',429,323,54,
+  ['Audio','Radio Wharf',
     'I work in both directions between sound and text: transcribing recordings and turning books into narration. On the playback side, Retro Airwaves turns Internet Archive video into a cable-style TV guide inside Kodi.',
     {'Voice':'Whisper|faster-whisper|Kokoro|Qwen TTS|Groq','Sound & scoring':'Csound|MIDI|MusicXML|Audacity|SoX|WAV|SoundFile|sounddevice','Listening & watching':'Plex|Kodi|VLC|Internet Archive|PipeWire|PulseAudio|ALSA'},'retro-airwaves','Retro Airwaves']
-].map(([label,name,x,y,height,story,groups,repo,project])=>({label,name,x,y,height,story,groups,repo,project,tools:Object.values(groups).join('|').split('|')}));
+].map(([label,name,story,groups,repo,project])=>({label,name,story,groups,repo,project,tools:Object.values(groups).join('|').split('|')}));
 const $=id=>document.getElementById(id);
-const scene=$('scene'),guide=$('guide'),index=$('index'),render=drawIsland(scene);
-const glyphs={S:'3f60603e03037e',T:'7f1c1c1c1c1c1c',A:'3e63637f636363',C:'3f60606060603f',K:'63666c786c6663',I:'7f1c1c1c1c1c7f',L:'6060606060607f',E:'7f60607c60607f'};
-const pen=$('logo').getContext('2d');
-for(const [offset,size,color] of [[2,2,'#203955'],[2,1,'#a95a35'],[0,2,'#203955'],[0,1,'#203955'],[0,0,'#fff9dc']]){
-  pen.fillStyle=color;
-  [...'STACK ISLE'].forEach((ch,i)=>glyphs[ch]?.match(/../g).forEach((row,y)=>{
-    for(let j=0;j<7;j++)if(parseInt(row,16)&(64>>j))pen.fillRect(3+i*8+j-size,3+y+offset-size,1+2*size,1+2*size);
-  }));
-}
-let night=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,last=0,frame;
-function animate(now){
-  if(now-last>=80){elapsed+=Math.min(150,now-last)/1000;last=now;render(elapsed,night)}
-  frame=requestAnimationFrame(animate);
-}
-function redraw(){
-  cancelAnimationFrame(frame);render(elapsed,night);
-  if(!paused&&!document.hidden){last=performance.now();frame=requestAnimationFrame(animate)}
-  document.body.classList.toggle('dark',night);
-  for(const [id,label,path] of [
-    ['motion',paused?'Play animation':'Pause animation',paused?'M4 1v18l14-9z':'M4 2h4v16H4zm8 0h4v16h-4z'],
-    ['time',night?'Switch to day':'Switch to night',night?'M8 0h4v3H8zM5 5h10v10H5zM8 17h4v3H8zM0 8h3v4H0zm17 0h3v4h-3zM2 2h3v3H2zm13 0h3v3h-3zM2 15h3v3H2zm13 0h3v3h-3z':'M8 1h4v2H9v3H7v5h2v2h3v2h4v-2h3v3h-3v2H6v-2H4v-2H2V6h2V4h2V2h2z']
-  ]){
-    $(id).title=label;$(id).setAttribute('aria-label',label);$(id).innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${path}"/></svg>`;
-  }
-}
-$('time').onclick=()=>{night=!night;redraw()};$('motion').onclick=()=>{paused=!paused;redraw()};
-document.addEventListener('visibilitychange',redraw);
+const guide=$('guide'),index=$('index');
 let current=0,fromIndex=false;
 function visit(i,viaIndex=false){
   current=i;fromIndex=viaIndex;
   const s=stops[i];
   $('title').textContent=s.name;$('position').textContent=`Stop ${i+1} / ${stops.length}`;
-  const size=Math.max(76,s.height+12);
-  $('portrait').getContext('2d').drawImage(scene,s.x+192-size/2,s.y+246-size+8,size,size,0,0,76,76);
+  studio.select(i);
   $('story').innerHTML=`<p>${s.story}</p>`+Object.entries(s.groups).map(([name,tools])=>`<h3>${name}</h3><div class="tools">${tools.split('|').map(t=>`<span>${t}</span>`).join('')}</div>`).join('')+`<a class="project" href="https://github.com/GowangInc/${s.repo}" target="_blank" rel="noopener">${s.project} on GitHub ↗</a>`;
-  $('previous').textContent=viaIndex?'← Index':i?'← Back':'← Map';$('next').textContent=i===stops.length-1?'Finish tour':'Next stop →';
+  $('previous').textContent=viaIndex?'← Index':i?'← Back':'← Studio';$('next').textContent=i===stops.length-1?'Finish tour':'Next stop →';
   if(!guide.open)guide.showModal();
   $('story').scrollTop=0;
 }
-$('tour').onclick=()=>visit(0);
 $('previous').onclick=()=>{if(fromIndex){guide.close();index.showModal()}else if(current)visit(current-1);else guide.close()};
 $('next').onclick=()=>current===stops.length-1?guide.close():visit(current+1);
 for(const d of [guide,index]){
@@ -137,7 +102,7 @@ for(const d of [guide,index]){
   }};
 }
 $('total').textContent=`${new Set(stops.flatMap(s=>s.tools)).size} tools · ${stops.length} stops`;
-$('caption').textContent=$('total').textContent;
+const studio=makeStudio(stops);
 function list(){
   const query=$('search').value.toLowerCase().trim(),out=$('results');out.replaceChildren();
   stops.forEach((s,i)=>{
@@ -147,48 +112,10 @@ function list(){
     row.onclick=()=>{index.close();visit(i,true)};out.append(row);
   });
   if(!out.children.length)out.textContent='No matching tools. Try a different name.';
-  else if(!query)out.insertAdjacentHTML('beforeend','<p class="note">A map of the tools I use across my GitHub projects and Oh My Pi work sessions. <a href="https://github.com/GowangInc" target="_blank" rel="noopener">Browse public projects ↗</a></p>');
+  else if(!query)out.insertAdjacentHTML('beforeend','<p class="note">Tools from my GitHub projects and Oh My Pi sessions. <a href="https://github.com/GowangInc" target="_blank" rel="noopener">Browse public projects ↗</a></p>');
   out.scrollTop=0;
 }
 $('directory').onclick=()=>{$('search').value='';list();index.showModal()};$('search').oninput=list;
-const pins=stops.map((s,i)=>{
-  const b=document.createElement('button');b.className='pin';b.innerHTML=`<span>${s.label}</span>`;b.setAttribute('aria-label',`${s.label}: ${s.name}`);
-  b.onfocus=()=>{if(b.matches(':focus-visible')&&zoom>1)magnify(0)};
-  b.onclick=()=>visit(i);$('pins').append(b);return b;
-});
-let zoom=1,dx=0,dy=0,base,scale;
-function layout(){
-  const w=innerWidth,h=innerHeight;
-  base=Math.min(w/589,(h-(h<540?54:110))/353);
-  scale=base*zoom;
-  document.body.classList.toggle('zoomed',zoom>1);
-  const sy=scale*Math.min(1.2,Math.max(1,h/w*.75));
-  const maxX=zoom===1?0:Math.max(0,305*scale-w/2+36),maxY=zoom===1?0:Math.max(0,186*sy-h/2+83);
-  dx=Math.max(-maxX,Math.min(maxX,dx));dy=Math.max(-maxY,Math.min(maxY,dy));
-  const cx=w/2+dx,cy=h/2+dy;
-  Object.assign(scene.style,{width:1024*scale+'px',height:900*sy+'px',left:cx-512*scale+'px',top:cy-450*sy+'px'});
-  pins.forEach((b,i)=>{const s=stops[i];Object.assign(b.style,{left:cx+(s.x-320)*scale+'px',top:cy+(s.y-204)*sy+'px',height:s.height*sy+(scale<1?29:39)+'px',width:Math.max(40,52*scale)+'px'})});
-  $('minus').disabled=zoom<=1;$('plus').disabled=zoom>=3;
-}
-function magnify(factor,x=innerWidth/2,y=innerHeight/2){
-  const old=zoom;zoom=Math.min(3,Math.max(1,zoom*factor));
-  dx+=(x-innerWidth/2-dx)*(1-zoom/old);dy+=(y-innerHeight/2-dy)*(1-zoom/old);
-  if(zoom===1)dx=dy=0;layout();
-}
-$('plus').onclick=()=>magnify(1.35);$('minus').onclick=()=>magnify(1/1.35);$('home').onclick=()=>magnify(0);
-const ocean=$('ocean'),pointers=new Map();let moved=false;
-ocean.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)};
-function gesture(){const [a,b=a]=pointers.values();return [(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)]}
-ocean.onpointerdown=e=>{if(!pointers.size)moved=false;pointers.set(e.pointerId,e);e.target.setPointerCapture(e.pointerId)};
-ocean.onpointermove=e=>{
-  if(!pointers.has(e.pointerId))return;
-  const [x,y,d]=gesture();pointers.set(e.pointerId,e);const [X,Y,D]=gesture();
-  if(!moved&&Math.hypot(X-x,Y-y)<4&&pointers.size===1){pointers.set(e.pointerId,{x,y});return}
-  moved=true;
-  dx+=X-x;dy+=Y-y;if(d&&D)magnify(D/d,X,Y);else layout();
-};
-for(const type of ['pointerup','pointercancel','lostpointercapture'])ocean.addEventListener(type,e=>pointers.delete(e.pointerId));
-ocean.addEventListener('click',e=>{if(moved&&e.detail)e.stopPropagation()},true);
-window.addEventListener('resize',layout);layout();redraw();
+$('focus').onclick=()=>studio.current()<0?$('directory').click():visit(studio.current());
 </script>
 </body></html>
